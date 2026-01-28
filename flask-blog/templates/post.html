@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} - My Blog{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <article class="post-detail">
+            <h1 class="mb-3">{{ post.title }}</h1>
+            <div class="text-muted mb-4">
+                <small>Posted on {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                {% if post.updated_at != post.created_at %}
+                    <small class="ms-3">Updated on {{ post.updated_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                {% endif %}
+            </div>
+            <hr>
+            <div class="post-content">
+                {{ post.content | safe }}
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between">
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">&larr; Back to List</a>
+            </div>
+        </article>
+    </div>
+</div>
+{% endblock %}
